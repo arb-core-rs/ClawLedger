@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/clawledger
+    username: clawledger
+    password: clawledger
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      repositories:
+        enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+app:
+  security:
+    jwt-secret: clawledger-test-secret-clawledger-test-secret-clawledger
+    jwt-expiration-seconds: 7200
+    internal-token: clawledger-test-internal-token

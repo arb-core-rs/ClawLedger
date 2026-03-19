@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: clawledger
+  datasource:
+    url: ${CLAWLEDGER_DB_URL:jdbc:postgresql://localhost:5432/clawledger}
+    username: ${CLAWLEDGER_DB_USERNAME:clawledger}
+    password: ${CLAWLEDGER_DB_PASSWORD:clawledger}
+  data:
+    redis:
+      host: ${CLAWLEDGER_REDIS_HOST:localhost}
+      port: ${CLAWLEDGER_REDIS_PORT:6379}
+      repositories:
+        enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+server:
+  port: ${SERVER_PORT:18080}
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+app:
+  security:
+    jwt-secret: ${CLAWLEDGER_JWT_SECRET:clawledger-dev-super-secret-key-clawledger-dev-super-secret-key}
+    jwt-expiration-seconds: ${CLAWLEDGER_JWT_EXPIRATION_SECONDS:7200}
+    internal-token: ${CLAWLEDGER_INTERNAL_TOKEN:clawledger-internal-token}
+  idempotency:
+    ttl-seconds: ${CLAWLEDGER_IDEMPOTENCY_TTL_SECONDS:86400}
+  reminders:
+    batch-size: ${CLAWLEDGER_REMINDER_BATCH_SIZE:50}
