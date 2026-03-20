@@ -60,3 +60,9 @@ Run the bundled smoke test after the app is up:
 ```bash
 bash scripts/smoke_test.sh
 ```
+
+Run the internal OpenClaw smoke flow:
+
+```bash
+bash scripts/openclaw_internal_smoke.sh
+```
