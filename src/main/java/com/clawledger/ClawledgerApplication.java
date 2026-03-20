@@ -9,6 +9,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 import com.clawledger.config.AppSecurityProperties;
 import com.clawledger.config.IdempotencyProperties;
+import com.clawledger.config.NotificationProperties;
 import com.clawledger.config.ReminderProperties;
 
 @SpringBootApplication(exclude = {
@@ -16,7 +17,7 @@ import com.clawledger.config.ReminderProperties;
         RedisRepositoriesAutoConfiguration.class
 })
 @EnableScheduling
-@EnableConfigurationProperties({AppSecurityProperties.class, IdempotencyProperties.class, ReminderProperties.class})
+@EnableConfigurationProperties({AppSecurityProperties.class, IdempotencyProperties.class, ReminderProperties.class, NotificationProperties.class})
 public class ClawledgerApplication {
 
 	public static void main(String[] args) {

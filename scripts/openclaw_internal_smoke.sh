@@ -39,7 +39,7 @@ CATEGORY_ID="$(curl -sS -X POST "${BASE_URL}/api/v1/ledgers/${LEDGER_ID}/categor
 CHANNEL_ID="$(curl -sS -X POST "${BASE_URL}/api/v1/notification-channels" \
   -H "${AUTH_HEADER}" \
   -H 'Content-Type: application/json' \
-  -d '{"type":"telegram","name":"Internal TG","default":true,"config":{"chat_id":"20002"}}' | \
+  -d '{"type":"telegram","name":"Internal TG","default":true,"config":{"chat_id":"20002","simulate":true}}' | \
   python3 -c 'import sys,json; print(json.load(sys.stdin)["data"]["id"])')"
 
 curl -sS -X POST "${BASE_URL}/api/v1/internal/openclaw/transactions" \

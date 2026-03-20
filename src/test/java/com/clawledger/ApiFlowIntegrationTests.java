@@ -2,7 +2,10 @@ package com.clawledger;
 
 import com.clawledger.domain.OutboxEvent;
 import com.clawledger.domain.Reminder;
+import com.clawledger.domain.ReminderDelivery;
+import com.clawledger.notify.NotificationWorker;
 import com.clawledger.repository.OutboxEventRepository;
+import com.clawledger.repository.ReminderDeliveryRepository;
 import com.clawledger.repository.ReminderRepository;
 import com.clawledger.service.ReminderService;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -44,6 +47,12 @@ class ApiFlowIntegrationTests {
 
     @Autowired
     private OutboxEventRepository outboxEventRepository;
+
+    @Autowired
+    private ReminderDeliveryRepository reminderDeliveryRepository;
+
+    @Autowired
+    private NotificationWorker notificationWorker;
 
     @Test
     void fullApiFlowShouldWork() throws Exception {
@@ -143,7 +152,7 @@ class ApiFlowIntegrationTests {
                                   "type": "telegram",
                                   "name": "Integration TG",
                                   "default": true,
-                                  "config": { "chat_id": "10001" }
+                                  "config": { "chat_id": "10001", "simulate": true }
                                 }
                                 """))
                 .andExpect(status().isOk())
@@ -192,6 +201,13 @@ class ApiFlowIntegrationTests {
                 .findFirst()
                 .orElseThrow();
         assertThat(event.getPayloadJson()).contains(reminderId);
+
+        notificationWorker.processEvent(event);
+
+        ReminderDelivery delivery = reminderDeliveryRepository.findById(UUID.fromString(
+                        objectMapper.readTree(event.getPayloadJson()).path("delivery_id").asText()))
+                .orElseThrow();
+        assertThat(delivery.getStatus()).isEqualTo("sent");
 
         String reportResponse = mockMvc.perform(get("/api/v1/ledgers/{ledgerId}/reports/monthly", ledgerId)
                         .header("Authorization", bearer(token))

@@ -21,6 +21,17 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  mail:
+    host: ${CLAWLEDGER_SMTP_HOST:localhost}
+    port: ${CLAWLEDGER_SMTP_PORT:1025}
+    username: ${CLAWLEDGER_SMTP_USERNAME:}
+    password: ${CLAWLEDGER_SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
 server:
   port: ${SERVER_PORT:18080}
   shutdown: graceful
@@ -38,3 +49,5 @@ app:
     ttl-seconds: ${CLAWLEDGER_IDEMPOTENCY_TTL_SECONDS:86400}
   reminders:
     batch-size: ${CLAWLEDGER_REMINDER_BATCH_SIZE:50}
+  notifications:
+    worker-batch-size: ${CLAWLEDGER_NOTIFICATION_WORKER_BATCH_SIZE:20}

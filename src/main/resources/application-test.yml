@@ -19,3 +19,5 @@ app:
     jwt-secret: clawledger-test-secret-clawledger-test-secret-clawledger
     jwt-expiration-seconds: 7200
     internal-token: clawledger-test-internal-token
+  notifications:
+    worker-batch-size: 20
